@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="" data-i18n-content="meta.description">
+  <meta name="theme-color" content="#f6f4ed">
+  <title></title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f6f4ed'/%3E%3Cpath d='M20 20 27 12 33 20 39 10 46 18V52H20Z' fill='%23e1aa43' stroke='%232c303f' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="i18n/ru.js" defer></script>
+  <script src="i18n/en.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip"></a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#main" data-brand data-i18n-aria-label="brand.name"></a>
+      <nav class="header-actions" data-i18n-aria-label="header.navAria">
+        <a class="icon-link telegram-link" href="https://t.me/USERNAME" target="_blank" rel="noopener" data-i18n-aria-label="header.telegramAria">
+          <svg class="telegram-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21 3-3.2 16.1c-.2 1.1-.9 1.4-1.7.9l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.4-.1-.6-.6-.2L5.8 12.9 1 11.4c-1-.3-1-1 .2-1.5L19.7 2c.9-.3 1.6.2 1.3 1Z" fill="currentColor"/></svg>
+        </a>
+        <span class="header-divider" aria-hidden="true"></span>
+        <div class="language-switch" role="group" data-i18n-aria-label="language.groupAria">
+          <button class="language-button" type="button" data-language="ru" aria-pressed="true">RU</button>
+          <span aria-hidden="true">|</span>
+          <button class="language-button" type="button" data-language="en" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-layout" data-reveal>
+        <div class="hero-mascot" data-mascot="neutral" data-mascot-alt="hero.mascotAlt"></div>
+        <div class="hero-content" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span><span data-i18n="hero.eyebrow"></span></p>
+          <!--
+            Варианты H1 / Alternative headlines:
+            RU 1 (основной): Конспекты, которые экономят время
+            RU 2: Сдай сессию без бессонных ночей
+            RU 3: Заточим тему под твой экзамен
+            EN 1 (primary): Notes that give you time back
+            EN 2: Get through exams without the all-nighters
+            EN 3: Your exam topic, made clear
+          -->
+          <h1 id="hero-title" data-i18n="hero.title"></h1>
+          <p class="hero-description" data-i18n="hero.subtitle"></p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#order" data-i18n="hero.order"></a>
+            <a class="button button-secondary" href="#examples" data-i18n="hero.examples"></a>
+          </div>
+          <div class="hero-trust">
+            <p data-i18n="hero.trust"></p>
+            <p class="demo-note" data-i18n="hero.trustNote"></p>
+          </div>
+        </div>
+        <p class="hero-side-note" aria-hidden="true" data-i18n="hero.sideNote"></p>
+      </div>
+      <div class="container hero-bottom" aria-hidden="true">
+        <span class="hero-bottom-line"></span>
+        <svg viewBox="0 0 32 32"><path d="M16 3v26M3 16h26M7 7l18 18M7 25 25 7"/></svg>
+        <span data-i18n="hero.bottomNote"></span>
+      </div>
+    </section>
+
+    <section class="section examples-section" id="examples" aria-labelledby="examples-title">
+      <div class="container">
+        <div class="section-heading section-heading-split" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="section-index">01</span><span data-i18n="examples.eyebrow"></span></p>
+            <h2 id="examples-title" data-i18n="examples.title"></h2>
+          </div>
+          <p class="section-description" data-i18n="examples.description"></p>
+        </div>
+        <div class="carousel" data-carousel data-reveal>
+          <div class="carousel-viewport" tabindex="0" role="region" data-i18n-aria-label="examples.dragAria" data-i18n-aria-roledescription="examples.carouselRole">
+            <div class="carousel-track" id="examples-track"></div>
+          </div>
+          <div class="carousel-controls">
+            <div class="carousel-dots" role="group" data-i18n-aria-label="examples.dotsAria"></div>
+            <div class="carousel-arrows">
+              <button class="carousel-arrow" type="button" data-carousel-prev data-i18n-aria-label="examples.prevAria" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7M8 12h12"/></svg>
+              </button>
+              <button class="carousel-arrow" type="button" data-carousel-next data-i18n-aria-label="examples.nextAria">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7M16 12H4"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section order-section" id="order" aria-labelledby="order-title">
+      <div class="container">
+        <div class="order-card" data-reveal>
+          <div class="order-content">
+            <p class="eyebrow"><span class="section-index">02</span><span data-i18n="order.eyebrow"></span></p>
+            <h2 id="order-title" data-i18n="order.title"></h2>
+            <p class="order-description" data-i18n="order.description"></p>
+            <div class="order-brief">
+              <h3 data-i18n="order.checklistTitle"></h3>
+              <ul class="brief-list" id="order-checklist"></ul>
+            </div>
+            <a class="button button-primary telegram-link" href="https://t.me/USERNAME" target="_blank" rel="noopener">
+              <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-3.2 16.1c-.2 1.1-.9 1.4-1.7.9l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.4-.1-.6-.6-.2L5.8 12.9 1 11.4c-1-.3-1-1 .2-1.5L19.7 2c.9-.3 1.6.2 1.3 1Z" fill="currentColor"/></svg>
+              <span data-i18n="order.button"></span>
+              <svg class="button-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+            </a>
+          </div>
+          <div class="order-visual">
+            <span class="order-visual-label" data-i18n="order.visualLabel"></span>
+            <div class="order-mascot" data-mascot="notebook" data-mascot-alt="order.mascotAlt"></div>
+            <svg class="order-spark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3v42M3 24h42M9 9l30 30M9 39 39 9"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process-section" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow"><span class="section-index">03</span><span data-i18n="process.eyebrow"></span></p>
+          <h2 id="process-title" data-i18n="process.title"></h2>
+          <p class="section-description" data-i18n="process.description"></p>
+        </div>
+        <ol class="process-list" id="process-list" data-reveal></ol>
+      </div>
+    </section>
+
+    <section class="section calculator-section" id="calculator" aria-labelledby="calculator-title">
+      <div class="container">
+        <div class="calculator" data-reveal>
+          <div class="calculator-intro">
+            <p class="eyebrow" data-i18n="calc.kicker"></p>
+            <h2 id="calculator-title" data-i18n="calc.title"></h2>
+            <p data-i18n="calc.description"></p>
+            <svg class="calculator-scribble" viewBox="0 0 170 90" aria-hidden="true"><path d="M8 70c29 9 69 8 95-8 19-12 18-33-1-36-23-4-44 17-32 27 14 12 59-3 85-38M142 12l14-3-1 15"/></svg>
+          </div>
+          <form class="calculator-form" id="price-calculator">
+            <fieldset class="calculator-fieldset volume-fieldset">
+              <legend data-i18n="calc.volume"></legend>
+              <div class="volume-heading">
+                <div class="segmented-options volume-options" role="group" data-i18n-aria-label="calc.volumeAria">
+                  <button type="button" data-volume-preset="10" aria-pressed="true" data-i18n="calc.volume10"></button>
+                  <button type="button" data-volume-preset="20" aria-pressed="false" data-i18n="calc.volume20"></button>
+                  <button type="button" data-volume-preset="30" aria-pressed="false" data-i18n="calc.volume30"></button>
+                  <button type="button" data-volume-preset="50" aria-pressed="false" data-i18n="calc.volume50"></button>
+                                 </div>
+                <output id="volume-output" for="volume-range"></output>
+              </div>
+              <label class="sr-only" for="volume-range" data-i18n="calc.volumeRangeAria"></label>
+              <input class="volume-range" id="volume-range" name="volume" type="range" min="1" max="100" step="1" value="10" data-i18n-aria-label="calc.volumeRangeAria">
+            </fieldset>
+            <div class="calculator-row">
+              <fieldset class="calculator-fieldset material-fieldset">
+                <legend data-i18n="calc.material"></legend>
+                <div class="material-options" role="group" data-i18n-aria-label="calc.materialAria">
+                  <label><input type="radio" name="material" value="text" checked><span><strong data-i18n="calc.materialText"></strong><small data-i18n="calc.materialTextHint"></small></span></label>
+                  <label><input type="radio" name="material" value="photos"><span><strong data-i18n="calc.materialPhotos"></strong><small data-i18n="calc.materialPhotosHint"></small></span></label>
+                </div>
+              </fieldset>
+              <fieldset class="calculator-fieldset deadline-fieldset">
+                <legend data-i18n="calc.deadline"></legend>
+                <div class="segmented-options deadline-options" role="group" data-i18n-aria-label="calc.deadlineAria">
+                  <label><input type="radio" name="deadline" value="7" checked><span data-i18n="calc.deadline7"></span></label>
+                  <label><input type="radio" name="deadline" value="3"><span data-i18n="calc.deadline35"></span></label>
+                  <label><input type="radio" name="deadline" value="urgent"><span data-i18n="calc.deadlineUrgent"></span></label>
+                </div>
+              </fieldset>
+            </div>
+            <div class="calculator-result">
+              <div class="calculator-price" aria-live="polite" aria-atomic="true" data-i18n-aria-label="calc.resultAria">
+                <span class="result-label" data-i18n="calc.resultLabel"></span>
+                <output id="calculator-output"></output>
+                <p data-i18n="calc.resultNote"></p>
+              </div>
+              <a class="button button-primary calculator-telegram" id="calculator-telegram" href="https://t.me/USERNAME" target="_blank" rel="noopener">
+                <span data-i18n="calc.discuss"></span>
+                <svg class="button-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+              </a>
+            </div>
+            <p class="demo-note calculator-demo" data-i18n="demo.pricesNote"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section guarantees-section" id="guarantees" aria-labelledby="guarantees-title">
+      <div class="container">
+        <div class="section-heading section-heading-split" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="section-index">05</span><span data-i18n="guarantees.eyebrow"></span></p>
+            <h2 id="guarantees-title" data-i18n="guarantees.title"></h2>
+          </div>
+          <p class="section-description" data-i18n="guarantees.description"></p>
+        </div>
+        <div class="guarantees-grid" id="guarantees-grid" data-reveal></div>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-layout">
+        <div class="faq-intro" data-reveal>
+          <p class="eyebrow"><span class="section-index">06</span><span data-i18n="faq.eyebrow"></span></p>
+          <h2 id="faq-title" data-i18n="faq.title"></h2>
+          <p data-i18n="faq.description"></p>
+          <div class="faq-mascot" data-mascot="thinking" data-mascot-alt="faq.mascotAlt"></div>
+        </div>
+        <div class="faq-list" id="faq-list" data-reveal></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <a class="brand" href="#main" data-brand data-i18n-aria-label="brand.name"></a>
+      <div class="footer-actions">
+        <a class="icon-link telegram-link" href="https://t.me/USERNAME" target="_blank" rel="noopener" data-i18n-aria-label="header.telegramAria">
+          <svg class="telegram-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-3.2 16.1c-.2 1.1-.9 1.4-1.7.9l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.4-.1-.6-.6-.2L5.8 12.9 1 11.4c-1-.3-1-1 .2-1.5L19.7 2c.9-.3 1.6.2 1.3 1Z" fill="currentColor"/></svg>
+        </a>
+        <span class="header-divider" aria-hidden="true"></span>
+        <div class="language-switch" role="group" data-i18n-aria-label="language.groupAria">
+          <button class="language-button" type="button" data-language="ru" aria-pressed="true">RU</button>
+          <span aria-hidden="true">|</span>
+          <button class="language-button" type="button" data-language="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p data-i18n="footer.copyright"></p>
+      <p data-i18n="footer.note"></p>
+    </div>
+  </footer>
+</body>
+</html>
