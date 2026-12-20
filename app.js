@@ -11,15 +11,12 @@ const MIN_DELIVERY_DAYS = 3;
 const COMPLETED_WORKS = 120;
 const FREE_REVISIONS = 2;
 
-// Коэффициенты калькулятора править ТОЛЬКО здесь. Диапазон:
-// страницы × цена страницы × тип материала × срочность. Фото дороже текста.
+// Базовая цена и доплаты в рублях за одну страницу.
 const CALCULATOR_CONFIG = {
-  pricePerPage: 180,
-  rangeMultiplier: 1.2,
-  roundingStep: 100,
+  pricePerPage: 10,
   volume: { min: 1, max: 100, initial: 10 },
-  material: { text: 1, photos: 1.35 },
-  deadline: { 7: 1, 3: 1.3, urgent: 1.65 }
+  material: { text: 0, photos: 2 },
+  deadline: { 7: 0, 3: 5, urgent: 10 }
 };
 
 const SUPPORTED_LANGUAGES = ['ru', 'en'];
@@ -317,17 +314,11 @@ function telegramUrl(message = '') {
   return message ? `${TELEGRAM_URL}?text=${encodeURIComponent(message)}` : TELEGRAM_URL;
 }
 
-function calculatePrice() {
-  const data = new FormData(document.getElementById('price-calculator'));
-  const volume = Number(data.get('volume'));
-  const material = data.get('material');
-  const deadline = data.get('deadline');
-  const rawMinimum = volume
-    * CALCULATOR_CONFIG.pricePerPage
-    * CALCULATOR_CONFIG.material[material]
-    * CALCULATOR_CONFIG.deadline[deadline];
-  const round = (amount) => Math.round(amount / CALCULATOR_CONFIG.roundingStep) * CALCULATOR_CONFIG.roundingStep;
-  return { minimum: round(rawMinimum), maximum: round(rawMinimum * CALCULATOR_CONFIG.rangeMultiplier) };
+function calculatePrice(volume, material, deadline) {
+  const perPage = CALCULATOR_CONFIG.pricePerPage
+    + CALCULATOR_CONFIG.material[material]
+    + CALCULATOR_CONFIG.deadline[deadline];
+  return { perPage, total: volume * perPage };
 }
 
 function updateCalculator() {
@@ -335,8 +326,9 @@ function updateCalculator() {
   const data = new FormData(form);
   const volume = Number(data.get('volume'));
   const material = data.get('material');
-  const { minimum, maximum } = calculatePrice();
-  const price = t('calc.range', { minimum: formatPrice(minimum), maximum: formatPrice(maximum) });
+  const { perPage, total } = calculatePrice(volume, material, data.get('deadline'));
+  const price = formatPrice(total);
+  document.getElementById('calculator-rate').textContent = t('calc.resultNote', { rate: formatPrice(perPage) });
   const output = document.getElementById('calculator-output');
   output.value = price;
   output.textContent = price;
